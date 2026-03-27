@@ -9,17 +9,19 @@ import {
   Target,
   BarChart,
   FileBadge,
-  Lock
+  Lock,
+  Star,
+  Quote
 } from 'lucide-react';
 import './styles.css';
 import logoK2 from './assets/K2 Software.svg';
 import logoK2Symbol from './assets/Sistema K2.svg';
 
 const fadeInProps = {
-  initial: { opacity: 0, y: 30 },
+  initial: { opacity: 0, y: 40 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-100px" },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
+  viewport: { once: true, margin: "-120px" },
+  transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
 };
 
 const staggerContainer = {
@@ -31,8 +33,8 @@ const staggerContainer = {
 };
 
 const staggerItem = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
 };
 
 function Header() {
@@ -44,13 +46,13 @@ function Header() {
         </a>
 
         <nav className="nav">
-          <a href="#solucoes">Soluções Corporativas</a>
-          <a href="#impacto">Impacto</a>
-          <a href="#metodo">Método K2</a>
+          <a href="#solucoes">Plataforma</a>
+          <a href="#depoimentos">Clientes</a>
+          <a href="#impacto">Resultados</a>
         </nav>
 
         <a href="#contato" className="btn btn--primary btn--sm">
-          Falar com um Consultor
+          Falar com um Especialista
         </a>
       </div>
     </header>
@@ -60,40 +62,71 @@ function Header() {
 function Hero() {
   return (
     <section id="home" className="hero">
+      
+      {/* Vídeo de Background Estilo SaaS */}
+      <video 
+        autoPlay 
+        loop 
+        muted 
+        playsInline 
+        disableRemotePlayback 
+        disablePictureInPicture 
+        controlsList="nodownload nofullscreen noplaybackrate nozoom" 
+        className="hero__bg-video"
+      >
+        <source src="https://videos.pexels.com/video-files/3129957/3129957-hd_1920_1080_30fps.mp4" type="video/mp4" />
+      </video>
+
       <div className="container hero__grid">
-        <motion.div className="hero__content" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, ease: "easeOut" }}>
-          <span className="pill">
-            <Target size={16} style={{ marginRight: '8px' }} />
-            Crescimento Previsível
-          </span>
+        <motion.div className="hero__content" initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+          
+          <div className="google-badge" style={{ marginBottom: '40px', marginTop: 0 }}>
+            <div className="stars">
+              <Star size={18} fill="currentColor" />
+              <Star size={18} fill="currentColor" />
+              <Star size={18} fill="currentColor" />
+              <Star size={18} fill="currentColor" />
+              <Star size={18} fill="currentColor" />
+            </div>
+            <span>5.0 Avaliação Geral no Google</span>
+          </div>
+
           <h1>
-            Acelere suas vendas com uma operação inteligente.
+            Acelere vendas com uma operação inteligente.
           </h1>
           <p className="lead">
-            Transforme sua gestão corporativa e financeira. Na K2 Software, unimos tecnologia e estratégia para empresas que não aceitam perder controle e receita.
+            Transforme sua gestão corporativa e financeira. Na K2 Software, unimos tecnologia de ponta e estratégia para empresas que não aceitam perder controle da receita.
           </p>
 
           <div className="hero__actions">
             <a href="#contato" className="btn btn--primary">
               Agendar Diagnóstico <ArrowRight size={20} />
             </a>
-            <a href="#solucoes" className="btn btn--outline-dark">
-              Conhecer a Metodologia
+            <a href="#solucoes" className="btn btn--ghost">
+              Conhecer a Plataforma
             </a>
           </div>
           
-          <div style={{ display: 'flex', gap: '24px', marginTop: '40px', color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 500, flexWrap: 'wrap' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle2 size={18} color="var(--primary)"/> Implementação consultiva</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle2 size={18} color="var(--primary)"/> Suporte especializado</span>
-          </div>
         </motion.div>
 
-        <motion.div className="hero__media" initial={{ opacity: 0, scale: 0.95, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
-          <img 
-            className="hero__img" 
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop" 
-            alt="Profissional interagindo com o sistema de gestão K2" 
-          />
+        <motion.div className="hero__media" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}>
+          {/* Foto Autêntica de uma pessoa trabalhando no sistema */}
+          <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=2069&auto=format&fit=crop" alt="Especialista financeira trabalhando na K2" style={{ borderRadius: 'var(--radius-xl)' }} />
+          
+          <motion.div 
+            className="hero__floating-card" 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ delay: 1, duration: 0.8 }}
+          >
+            <div className="floating-icon">
+              <TrendingUp size={24} />
+            </div>
+            <div>
+              <strong style={{ display: 'block', fontSize: '1.25rem', color: 'var(--text-main)', letterSpacing: '-0.02em' }}>+37% Conversão</strong>
+              <span style={{ color: 'var(--text-muted)' }}>Média registrada pelos clientes K2.</span>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
@@ -110,12 +143,12 @@ function Solutions() {
     {
       icon: <ShieldCheck size={32} />,
       title: "Governança Orientada",
-      desc: "Administre o caixa, audite tributos e tenha uma visão exata sobre custos com segurança institucional."
+      desc: "Administre o caixa, audite tributos e tenha uma visão exata sobre custos operacionais com segurança institucional."
     },
     {
       icon: <TrendingUp size={32} />,
       title: "Painéis de Decisão",
-      desc: "Visualize margens e riscos de negócio instantaneamente para guiar seu time corporativo no que eleva a receita."
+      desc: "Visualize as margens e riscos de negócio instantaneamente para guiar seu time corporativo no que eleva a receita."
     }
   ];
 
@@ -124,10 +157,10 @@ function Solutions() {
       <div className="container">
         <motion.div className="section__header" {...fadeInProps}>
           <h2>Tecnologia adaptada para escalar seu negócio</h2>
-          <p className="lead">Muito mais que um ERP, a K2 Software estrutura os processos de ponta a ponta na sua empresa, do primeiro contato do cliente até o DRE.</p>
+          <p className="lead">Muito mais que um ERP, a K2 Software estrutura os processos de ponta a ponta na sua empresa, elevando o nível profissional do seu time.</p>
         </motion.div>
 
-        <motion.div className="solutions-grid" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }}>
+        <motion.div className="solutions-grid" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }}>
           {solutions.map((item, idx) => (
             <motion.div className="solution-card" key={idx} variants={staggerItem}>
               <div className="solution-icon">{item.icon}</div>
@@ -141,79 +174,87 @@ function Solutions() {
   );
 }
 
-function Metrics() {
-  const stats = [
-    { value: "+37%", label: "Conversão Comercial Média" },
-    { value: "-41%", label: "Redução de Retrabalho" },
-    { value: "90 dias", label: "Tempo p/ Ganho de Eficiência" }
-  ];
-
+function Testimonials() {
   return (
-    <section id="impacto" className="section">
+    <section id="depoimentos" className="section">
       <div className="container">
         <motion.div className="section__header" {...fadeInProps}>
-          <h2>Resultados medidos e auditados</h2>
+          <span className="pill">Casos de Sucesso</span>
+          <h2>A prova social de quem parou de perder dinheiro.</h2>
         </motion.div>
 
-        <motion.div className="metrics-grid" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }}>
-          {stats.map((item, idx) => (
-            <motion.div className="metric-card" key={idx} variants={staggerItem}>
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-            </motion.div>
-          ))}
+        <motion.div className="testimonials-grid" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }}>
+          
+          <motion.article className="testimonial-card" variants={staggerItem}>
+            <div>
+              <div className="stars" style={{ marginBottom: '24px' }}>
+                <Star size={24} fill="currentColor" />
+                <Star size={24} fill="currentColor" />
+                <Star size={24} fill="currentColor" />
+                <Star size={24} fill="currentColor" />
+                <Star size={24} fill="currentColor" />
+              </div>
+              <p className="testimonial-text">
+                "Saímos de infinitas planilhas perdidas para um painel real de receita. A K2 organizou nossa gestão em tempo recorde, e a velocidade do time de vendas quase dobrou com os dados em mãos."
+              </p>
+            </div>
+            <div className="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=256&h=256&auto=format&fit=crop" alt="Diretor Financeiro Sorrindo" className="author-img" />
+              <div className="author-info">
+                <strong>Roberto Alcantara</strong>
+                <span>Diretor Financeiro &bull; TechLogística Brasil</span>
+              </div>
+            </div>
+          </motion.article>
+
+          <motion.article className="testimonial-card" variants={staggerItem}>
+            <div>
+              <div className="stars" style={{ marginBottom: '24px' }}>
+                <Star size={24} fill="currentColor" />
+                <Star size={24} fill="currentColor" />
+                <Star size={24} fill="currentColor" />
+                <Star size={24} fill="currentColor" />
+                <Star size={24} fill="currentColor" />
+              </div>
+              <p className="testimonial-text">
+                "O que nos fez escolher a K2 foi o método humano na implementação. Eles não jogam o sistema em você. Eles sentam e reconstroem os gargalos operacionais que estavam drenando o lucro."
+              </p>
+            </div>
+            <div className="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&h=256&auto=format&fit=crop" alt="Gestora Comercial Sorrindo" className="author-img" />
+              <div className="author-info">
+                <strong>Luciana Mendes</strong>
+                <span>Gestora Comercial &bull; Grupo Alpha</span>
+              </div>
+            </div>
+          </motion.article>
+
         </motion.div>
       </div>
     </section>
   );
 }
 
-function Method() {
-  const steps = [
-    {
-      title: "Diagnóstico e Arquitetura",
-      desc: "Mapeamento em profundidade da sua estrutura atual: apontando onde recursos são perdidos."
-    },
-    {
-      title: "Engenharia de Processos",
-      desc: "A parametrização do ambiente K2 Software e treinamentos alinhados à cultura da sua equipe."
-    },
-    {
-      title: "Evolução Contínua",
-      desc: "Otimização perene. Revisamos resultados corporativos lado a lado com seus gestores."
-    }
-  ];
-
+function Impact() {
   return (
-    <section id="metodo" className="section section--alt">
-      <div className="container method-grid">
-        <motion.div className="method-content" {...fadeInProps}>
-          <div>
-            <span className="pill" style={{ marginBottom: '16px' }}>Excelência Operacional</span>
-            <h2>Nossa metodologia de implantação.</h2>
+    <section id="impacto" className="section section--alt">
+      <div className="container">
+        
+        <motion.div className="stats-banner" {...fadeInProps}>
+          <div className="stat-item">
+            <strong>+37%</strong>
+            <span>Conversão Comercial Média</span>
           </div>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-            {steps.map((step, idx) => (
-              <div className="method-step" key={idx}>
-                <div className="method-step__number">{idx + 1}</div>
-                <div>
-                  <h3 style={{ fontSize: '1.25rem', marginBottom: '8px' }}>{step.title}</h3>
-                  <p>{step.desc}</p>
-                </div>
-              </div>
-            ))}
+          <div className="stat-item" style={{ borderLeft: '1px solid rgba(255,255,255,0.2)', borderRight: '1px solid rgba(255,255,255,0.2)' }}>
+            <strong>-41%</strong>
+            <span>Redução de Retrabalho</span>
+          </div>
+          <div className="stat-item">
+            <strong>90d</strong>
+            <span>Tempo Médio p/ Eficiência Plena</span>
           </div>
         </motion.div>
 
-        <motion.div className="method-media" {...fadeInProps}>
-          <BarChart size={48} style={{ marginBottom: '32px', opacity: 0.8 }} />
-          <h2 style={{ fontSize: '2rem', marginBottom: '24px' }}>Precisão na Tomada de Decisão</h2>
-          <p style={{ fontSize: '1.25rem', lineHeight: 1.6, opacity: 0.9 }}>
-            A K2 consolida não apenas dados de faturamento, mas inteligência corporativa. É o cruzamento perfeito entre a contabilidade gerencial e o motor de crescimento do negócio.
-          </p>
-          <img src={logoK2Symbol} alt="Símbolo K2" style={{ position: 'absolute', bottom: '-40px', right: '-40px', height: '200px', opacity: 0.1, filter: 'grayscale(100%) brightness(200%)' }} />
-        </motion.div>
       </div>
     </section>
   );
@@ -221,20 +262,20 @@ function Method() {
 
 function CTA() {
   return (
-    <section id="contato" className="cta-section">
+    <section id="contato" className="section" style={{ padding: '0 0 160px' }}>
       <div className="container">
         <motion.div className="cta-box" {...fadeInProps}>
-          <div>
-            <h2>Disposto a modernizar a sua governança?</h2>
-            <p>Deixe o amadorismo no passado. Fale agora com nossos consultores corporativos e entenda o impacto imediato da K2 Software no seu faturamento.</p>
-          </div>
-          
-          <form style={{ background: 'var(--surface-card)', padding: '32px', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }} onSubmit={(e) => e.preventDefault()}>
-            <input type="text" placeholder="Nome completo" required style={{ padding: '16px', borderRadius: '8px', border: '1px solid var(--line-color)', fontSize: '1rem', width: '100%' }} />
-            <input type="email" placeholder="E-mail corporativo" required style={{ padding: '16px', borderRadius: '8px', border: '1px solid var(--line-color)', fontSize: '1rem', width: '100%' }} />
-            <button className="btn btn--primary" style={{ width: '100%', marginTop: '8px' }}>
-              Solicitar Contato
+          <h2>Disposto a modernizar a sua governança?</h2>
+          <p>Deixe o amadorismo no passado. Fale agora com nossos consultores corporativos e entenda o impacto imediato da K2 Software no seu faturamento.</p>
+
+          <form style={{ maxWidth: '600px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }} onSubmit={(e) => e.preventDefault()}>
+            <input type="text" placeholder="Seu nome completo" required style={{ padding: '24px', borderRadius: '16px', border: '1px solid var(--line-color)', fontSize: '1.1rem', width: '100%', background: 'var(--bg-secondary)' }} />
+            <input type="email" placeholder="E-mail corporativo principal" required style={{ padding: '24px', borderRadius: '16px', border: '1px solid var(--line-color)', fontSize: '1.1rem', width: '100%', background: 'var(--bg-secondary)' }} />
+            
+            <button className="btn btn--primary" style={{ width: '100%', padding: '24px', borderRadius: '16px', fontSize: '1.15rem' }}>
+              Quero um Diagnóstico Gratuito
             </button>
+            <small style={{ color: 'var(--text-light)', marginTop: '8px', display: 'block' }}>Os seus dados estão seguros conosco de acordo com a LGPD.</small>
           </form>
         </motion.div>
       </div>
@@ -277,8 +318,8 @@ export default function App() {
       <main>
         <Hero />
         <Solutions />
-        <Metrics />
-        <Method />
+        <Testimonials />
+        <Impact />
         <CTA />
       </main>
       <Footer />
